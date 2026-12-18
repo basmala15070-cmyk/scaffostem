@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Effect of Scaffolding-Enhancing Technology — ScaffoSTEM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col antialiased">
+
+  <!-- Minimal Top Bar -->
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <button
+        type="button"
+        onclick="goHome()"
+        class="text-left font-bold tracking-tight text-sm sm:text-base text-teal-300 hover:text-teal-200 transition cursor-pointer"
+      >
+        ScaffoSTEM
+      </button>
+      <div class="flex items-center gap-2">
+        <span id="saveIndicator" class="text-xs text-slate-400">Offline Ready</span>
+        <button
+          type="button"
+          onclick="goHome()"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition cursor-pointer"
+        >
+          Home
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- 1. HOME PAGE -->
+    <section id="homeView" class="space-y-8">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 text-center">
+        <p class="text-xs font-bold uppercase tracking-widest text-teal-700">
+          Grade 10 STEM Research Platform
+        </p>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2">
+          Effect of Scaffolding-Enhancing Technology
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mt-3">
+          Choose a branch to enter its weekly scaffolding sessions and Post-Test workspace.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Chemistry Branch Card -->
+        <article class="bg-white rounded-2xl border-2 border-teal-200 hover:border-teal-600 shadow-sm p-6 flex flex-col justify-between transition">
+          <div>
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+              Chemistry • CH.1.08
+            </span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-4">Chemistry</h2>
+            <p class="text-sm text-slate-600 mt-2">
+              Pre-Test (Form A), Session 1, Session 2, Session 3, and Post-Test (Form B) — HOTS dual-box tasks.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openBranch('chemistry')"
+            class="mt-6 w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition cursor-pointer"
+          >
+            Open Chemistry
+          </button>
+        </article>
+
+        <!-- Mathematics Branch Card -->
+        <article class="bg-white rounded-2xl border-2 border-indigo-200 hover:border-indigo-600 shadow-sm p-6 flex flex-col justify-between transition">
+          <div>
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
+              Mathematics • STEM
+            </span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-4">Mathematics</h2>
+            <p class="text-sm text-slate-600 mt-2">
+              Pre-Test, Session 1, Session 2, Session 3, and Post-Test — structure ready for teammate items.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openBranch('mathematics')"
+            class="mt-6 w-full py-3 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-sm transition cursor-pointer"
+          >
+            Open Mathematics
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. BRANCH VIEW (ONLY Session 1, Session 2, Session 3, Post-Test) -->
+    <section id="branchView" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p id="branchTag" class="text-xs font-bold uppercase tracking-wider text-teal-700"></p>
+          <h2 id="branchTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900"></h2>
+        </div>
+        <button
+          type="button"
+          onclick="goHome()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 transition cursor-pointer"
+        >
+          ← Back to Home
+        </button>
+      </div>
+
+      <div id="branchModulesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- 3. FOCUSED SESSION / POST-TEST WORKSPACE (NO CLUTTER) -->
+    <section id="workspaceView" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="openBranch(app.branch)"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 transition cursor-pointer"
+        >
+          ← Back to <span id="backBranchLabel"></span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span id="wsModuleLabel" class="text-xs sm:text-sm font-bold text-slate-700"></span>
+          <span id="wsCounter" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-200 text-slate-800"></span>
+          <span id="examTimerBadge" class="hidden text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+            45:00
+          </span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <!-- Current Question -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qBadge" class="text-xs font-bold px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-200"></span>
+            <span id="qLevelBadge" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700"></span>
+          </div>
+          <h3 id="qPrompt" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed pt-1"></h3>
+        </div>
+
+        <!-- Dual-Box Answer Inputs -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="keyConceptsBox" class="block text-sm font-bold text-slate-900 mb-1.5">
+              Key Concepts
+            </label>
+            <textarea
+              id="keyConceptsBox"
+              rows="7"
+              oninput="saveCurrentDraft()"
+              placeholder="Write key terms, given clues, definitions, or laws..."
+              class="w-full rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 p-3.5 text-sm text-slate-900 resize-y"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="reasoningStepsBox" class="block text-sm font-bold text-slate-900 mb-1.5">
+              Reasoning Steps
+            </label>
+            <textarea
+              id="reasoningStepsBox"
+              rows="7"
+              oninput="saveCurrentDraft()"
+              placeholder="Write your step-by-step analysis, evaluation, or design..."
+              class="w-full rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 p-3.5 text-sm text-slate-900 resize-y"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Progressive Hints Area (Hidden during Post-Test and Q4 of Session 3) -->
+        <div id="hintsSection" class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="hintsStatusText" class="text-xs font-semibold text-slate-600"></span>
+            <button
+              id="revealHintBtn"
+              type="button"
+              onclick="revealNextHint()"
+              class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Reveal Hint 1
+            </button>
+          </div>
+          <div id="revealedHintsList" class="space-y-2"></div>
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-4">
+          <button
+            id="prevBtn"
+            type="button"
+            onclick="navigateQuestion(-1)"
+            class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Prev
+          </button>
+
+          <span id="draftSavedNote" class="text-xs text-slate-500">Saved locally</span>
+
+          <button
+            id="nextBtn"
+            type="button"
+            onclick="navigateQuestion(1)"
+            class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Data structure for Chemistry (CH.1.08 HOTS) and Mathematics (pending teammate items).
+     * Scaffolding rules:
+     * - Session 1: 3 questions, 3 progressive hints each
+     * - Session 2: 3 questions, 2 progressive hints each
+     * - Session 3: 4 questions, 1 hint each for Q1-Q3, 0 hints for Q4
+     * - Post-Test (Form B): 4 HOTS questions (Analyze, Analyze, Evaluate, Create), 0 hints
+     */
+    const DATA = {
+      chemistry: {
+        name: 'Chemistry',
+        tag: 'CH.1.08 • Grade 10 STEM',
+        accent: 'teal',
+        modules: [
+          {
+            id: 'pre',
+            title: 'Pre-Test',
+            subtitle: 'Form A • No Scaffolding • 4 HOTS Questions (48 Marks, 45 min)',
+            buttonLabel: 'Open Pre-Test',
+            isExam: true,
+            maxHints: 0,
+            questions: [
+              {
+                id: 'c_pre_q1',
+                code: 'Q1',
+                level: 'Analyze',
+                prompt: 'Analyze diagnostic results for three unlabeled aqueous mixtures (CH.1.08): Mixture X (uniform, slightly cloudy after 30 min, bright laser beam path, passes filter paper, leaves solid residue on evaporation), Mixture Y (clear, transparent, no Tyndall beam, leaves crystalline solute), and Mixture Z (muddy, thick layer settles, retained on filter paper). Classify X, Y, and Z, identify the solute and solvent roles in Y, and explain how particle size and phase stability cause the opposite standing/filtration results in X versus Z.',
+                hints: []
+              },
+              {
+                id: 'c_pre_q2',
+                code: 'Q2',
+                level: 'Analyze',
+                prompt: 'Two industrial wastewater streams enter a treatment plant: Stream 1 (dissolved Cu2+ ions and soluble organic dye molecules) and Stream 2 (fine silica grit, stabilized oil-in-water emulsion, and trace organic pollutants). Compare how particle dimensions and surface/intermolecular stability govern filtration versus evaporation, and analyze how adding a coagulant or nano-substances (nano-adsorbents/nanomembranes) alters separation efficiency.',
+                hints: []
+              },
+              {
+                id: 'c_pre_q3',
+                code: 'Q3',
+                level: 'Evaluate',
+                prompt: 'Evaluate three claims for turning muddy, brackish river water into a pure substance: (1) Folded filter paper removes both suspended clay and all dissolved mineral salts; (2) Shining a laser pointer through the filtrate can verify remaining colloidal particles; (3) Evaporating all water without collecting vapor yields a pure liquid solvent with zero ions. Classify each as valid or flawed, justify, and rewrite flawed claims.',
+                hints: []
+              },
+              {
+                id: 'c_pre_q4',
+                code: 'Q4',
+                level: 'Create',
+                prompt: 'Design a three-stage laboratory water-treatment protocol for water containing coarse sand, stabilized emulsified organic colloids, and dissolved mineral salts (Na+, Cl-). Specify the exact target component(s) removed at each stage, defend the stage order against clogging or membrane fouling, and specify one diagnostic test to verify the final water output.',
+                hints: []
+              }
+            ]
+          },
+          {
+            id: 's1',
+            title: 'Session 1',
+            subtitle: 'Full Support • 3 Questions (3 Hints Each)',
+            buttonLabel: 'Open Session',
+            isExam: false,
+            maxHints: 3,
+            questions: [
+              {
+                id: 'c_s1_q1',
+                code: 'Q1',
+                level: 'Analyze',
+                prompt: 'Three unlabeled aqueous samples are tested: Sample X (clear, uniform, leaves solid crystals after evaporation), Sample Y (uniform, slightly hazy, passes filter paper, bright laser beam), and Sample Z (muddy, thick layer settles in 15 min). Classify each mixture and identify the solute and solvent roles in Sample X.',
+                hints: [
+                  'Hint 1: Compare optical clarity and gravitational settling first—which sample is homogeneous at the ionic/molecular level?',
+                  'Hint 2: Remember the Tyndall effect (~1–100 nm particles scatter laser light without settling), while suspensions (>1000 nm) settle.',
+                  'Hint 3: In Sample X, water is the solvent and the dissolved substance forming the crystals is the solute.'
+                ]
+              },
+              {
+                id: 'c_s1_q2',
+                code: 'Q2',
+                level: 'Analyze',
+                prompt: 'A student filters a colloidal dispersion through folded filter paper. The filtrate still scatters a laser beam. Analyze why standard filtration fails to remove the dispersed phase and how a true solution behaves under the same beam.',
+                hints: [
+                  'Hint 1: Compare the pore size of standard filter paper with the size of colloidal particles.',
+                  'Hint 2: Mechanical filtration retains coarse suspensions, not colloidal particles or dissolved solutes.',
+                  'Hint 3: A true solution has no visible Tyndall beam path because particles are too small to scatter light.'
+                ]
+              },
+              {
+                id: 'c_s1_q3',
+                code: 'Q3',
+                level: 'Analyze',
+                prompt: 'Compare evaporation and filtration for separating a mixture containing dissolved NaCl, suspended silt, and water. Analyze which component is isolated in each step and why open evaporation cannot recover pure liquid water on its own.',
+                hints: [
+                  'Hint 1: Separate physical trapping (pore size) from phase change (boiling point differences).',
+                  'Hint 2: Evaporation leaves non-volatile salt behind as a residue.',
+                  'Hint 3: To recover pure liquid water, the evaporated vapor must be cooled and condensed.'
+                ]
+              }
+            ]
+          },
+          {
+            id: 's2',
+            title: 'Session 2',
+            subtitle: 'Gradual Fading • 3 Questions (2 Hints Each)',
+            buttonLabel: 'Open Session',
+            isPostTest: false,
+            maxHints: 2,
+            questions: [
+              {
+                id: 'c_s2_q1',
+                code: 'Q1',
+                level: 'Analyze',
+                prompt: 'Two industrial streams enter a treatment plant: Stream A contains dissolved Cu2+ ions and dye; Stream B contains fine silica grit and a stabilized oil-in-water colloid. Analyze why adding a coagulant improves Stream B clarification more than removing Cu2+ from Stream A.',
+                hints: [
+                  'Hint 1: Recall that coagulation neutralizes surface charges on dispersed colloids so they aggregate into flocs.',
+                  'Hint 2: Dissolved Cu2+ ions remain hydrated in true solution and are not removed simply by colloidal flocculation.'
+                ]
+              },
+              {
+                id: 'c_s2_q2',
+                code: 'Q2',
+                level: 'Analyze',
+                prompt: 'Analyze how reducing a solid material to nano-scale dimensions (nano substances) affects both its physical properties (dispersion/surface area) and chemical reactivity during water treatment.',
+                hints: [
+                  'Hint 1: Think about the surface-area-to-volume ratio as particle size decreases to the nanoscale.',
+                  'Hint 2: More exposed surface atoms increase adsorption sites and reaction rates.'
+                ]
+              },
+              {
+                id: 'c_s2_q3',
+                code: 'Q3',
+                level: 'Evaluate',
+                prompt: 'Evaluate the claim: "Passing muddy, brackish water through folded filter paper produces a pure substance free of both clay and dissolved salts." State whether it is valid or flawed, justify, and rewrite it.',
+                hints: [
+                  'Hint 1: Check whether filter paper pores can block dissolved mineral ions.',
+                  'Hint 2: A pure substance has a fixed composition; rewrite the claim to specify what filtration actually removes.'
+                ]
+              }
+            ]
+          },
+          {
+            id: 's3',
+            title: 'Session 3',
+            subtitle: 'Minimal Fading • 3 Questions (1 Hint on Q1–Q2, 0 Hints on Q3)',
+            buttonLabel: 'Open Session',
+            isExam: false,
+            maxHints: 1,
+            questions: [
+              {
+                id: 'c_s3_q1',
+                code: 'Q1',
+                level: 'Evaluate',
+                prompt: 'Evaluate the claim: "Boiling muddy water vigorously for 2 minutes converts it into a pure liquid solvent with zero dissolved ions." Classify as valid or flawed, justify, and provide an accurate rewrite.',
+                hints: [
+                  'Hint 1: Open boiling without condensation loses vapor and leaves non-volatile salts behind.'
+                ]
+              },
+              {
+                id: 'c_s3_q2',
+                code: 'Q2',
+                level: 'Analyze',
+                prompt: 'Analyze why a laser beam test (Tyndall effect) is diagnostic for distinguishing a colloid from a true solution, yet cannot confirm the absence of colorless dissolved salts.',
+                hints: [
+                  'Hint 1: Ions in a true solution are too small to scatter visible laser light.'
+                ]
+              },
+              {
+                id: 'c_s3_q3',
+                code: 'Q3',
+                level: 'Create',
+                prompt: 'Independent Problem-Solving Check (No Hints): Design a complete 3-stage laboratory water-treatment protocol for water containing coarse sand, emulsified colloids, and Na+/Cl- ions. State the exact target removed at each stage, defend the stage order against fouling, and specify one verification test.',
+                hints: []
+              }
+            ]
+          },
+          {
+            id: 'post',
+            title: 'Post-Test',
+            subtitle: 'Form B • No Scaffolding • 4 HOTS Questions (45 min)',
+            buttonLabel: 'Open Post-Test',
+            isExam: true,
+            maxHints: 0,
+            questions: [
+              {
+                id: 'c_post_q1',
+                code: 'Q1',
+                level: 'Analyze',
+                prompt: 'Analyze diagnostic results for three unlabeled aqueous samples: Sample P (clear, no sediment, no Tyndall beam, leaves crystals on evaporation), Sample Q (uniformly cloudy, bright Tyndall beam, passes filter paper), and Sample R (settles solid in 30 min, retained on filter paper). Classify P, Q, and R, and identify the solute and solvent in P.',
+                hints: []
+              },
+              {
+                id: 'c_post_q2',
+                code: 'Q2',
+                level: 'Analyze',
+                prompt: 'Compare Stream A (dissolved NO3- and soluble dyes) and Stream B (silica grit + stabilized colloidal surfactant + trace organics). Analyze how particle size and dispersion stability govern filtration, evaporation, coagulation, and nano-substances.',
+                hints: []
+              },
+              {
+                id: 'c_post_q3',
+                code: 'Q3',
+                level: 'Evaluate',
+                prompt: 'Evaluate three purification claims: (1) Centrifugation alone removes all dissolved ions from a true solution; (2) Laser scattering helps distinguish a remaining colloid from a clear solution; (3) Decantation after 10 seconds guarantees pure water. Classify each as valid or flawed, justify, and rewrite flawed claims.',
+                hints: []
+              },
+              {
+                id: 'c_post_q4',
+                code: 'Q4',
+                level: 'Create',
+                prompt: 'Design a three-stage laboratory workflow to treat water containing fine gravel/silt, stabilized colloidal organic dispersion, and Ca2+/Cl- ions. Specify the target removed at each stage, defend the sequence against membrane fouling/clogging, and state one diagnostic verification test.',
+                hints: []
+              }
+            ]
+          }
+        ]
+      },
+      mathematics: {
+        name: 'Mathematics',
+        tag: 'STEM Mathematics',
+        accent: 'indigo',
+        modules: [
+          {
+            id: 'pre',
+            title: 'Pre-Test',
+            subtitle: 'No Scaffolding • Pending Teammate Items',
+            buttonLabel: 'Open Pre-Test',
+            isExam: true,
+            maxHints: 0,
+            questions: [
+              { id: 'm_pre_q1', code: 'Q1', level: 'Pending', prompt: 'Mathematics Pre-Test — Question 1 data has not been added yet (pending teammate submission).', hints: [] },
+              { id: 'm_pre_q2', code: 'Q2', level: 'Pending', prompt: 'Mathematics Pre-Test — Question 2 data has not been added yet (pending teammate submission).', hints: [] },
+              { id: 'm_pre_q3', code: 'Q3', level: 'Pending', prompt: 'Mathematics Pre-Test — Question 3 data has not been added yet (pending teammate submission).', hints: [] },
+              { id: 'm_pre_q4', code: 'Q4', level: 'Pending', prompt: 'Mathematics Pre-Test — Question 4 data has not been added yet (pending teammate submission).', hints: [] }
+            ]
+          },
+          {
+            id: 's1',
+            title: 'Session 1',
+            subtitle: 'Full Support • 3 Questions (Pending Teammate Items)',
+            buttonLabel: 'Open Session',
+            isExam: false,
+            maxHints: 3,
+            questions: [
+              { id: 'm_s1_q1', code: 'Q1', level: 'Pending', prompt: 'Mathematics Session 1 — Question 1 will be added once received from teammates.', hints: ['Hint 1: Pending teammate Mathematics item.', 'Hint 2: Pending teammate Mathematics item.', 'Hint 3: Pending teammate Mathematics item.'] },
+              { id: 'm_s1_q2', code: 'Q2', level: 'Pending', prompt: 'Mathematics Session 1 — Question 2 will be added once received from teammates.', hints: ['Hint 1: Pending teammate Mathematics item.', 'Hint 2: Pending teammate Mathematics item.', 'Hint 3: Pending teammate Mathematics item.'] },
+              { id: 'm_s1_q3', code: 'Q3', level: 'Pending', prompt: 'Mathematics Session 1 — Question 3 will be added once received from teammates.', hints: ['Hint 1: Pending teammate Mathematics item.', 'Hint 2: Pending teammate Mathematics item.', 'Hint 3: Pending teammate Mathematics item.'] }
+            ]
+          },
+          {
+            id: 's2',
+            title: 'Session 2',
+            subtitle: 'Gradual Fading • 3 Questions (Pending Teammate Items)',
+            buttonLabel: 'Open Session',
+            isPostTest: false,
+            maxHints: 2,
+            questions: [
+              { id: 'm_s2_q1', code: 'Q1', level: 'Pending', prompt: 'Mathematics Session 2 — Question 1 will be added once received from teammates.', hints: ['Hint 1: Pending teammate Mathematics item.', 'Hint 2: Pending teammate Mathematics item.'] },
+              { id: 'm_s2_q2', code: 'Q2', level: 'Pending', prompt: 'Mathematics Session 2 — Question 2 will be added once received from teammates.', hints: ['Hint 1: Pending teammate Mathematics item.', 'Hint 2: Pending teammate Mathematics item.'] },
+              { id: 'm_s2_q3', code: 'Q3', level: 'Pending', prompt: 'Mathematics Session 2 — Question 3 will be added once received from teammates.', hints: ['Hint 1: Pending teammate Mathematics item.', 'Hint 2: Pending teammate Mathematics item.'] }
+            ]
+          },
+          {
+            id: 's3',
+            title: 'Session 3',
+            subtitle: 'Minimal Fading • 3 Questions (Pending Teammate Items)',
+            buttonLabel: 'Open Session',
+            isExam: false,
+            maxHints: 1,
+            questions: [
+              { id: 'm_s3_q1', code: 'Q1', level: 'Pending', prompt: 'Mathematics Session 3 — Question 1 data has not been added yet (pending teammate submission).', hints: ['Hint 1: Pending teammate Mathematics item.'] },
+              { id: 'm_s3_q2', code: 'Q2', level: 'Pending', prompt: 'Mathematics Session 3 — Question 2 data has not been added yet (pending teammate submission).', hints: ['Hint 1: Pending teammate Mathematics item.'] },
+              { id: 'm_s3_q3', code: 'Q3', level: 'Pending', prompt: 'Mathematics Session 3 — Question 3 (Independent Check, No Hints) data has not been added yet.', hints: [] }
+            ]
+          },
+          {
+            id: 'post',
+            title: 'Post-Test',
+            subtitle: 'No Scaffolding • Pending Teammate Items',
+            buttonLabel: 'Open Post-Test',
+            isExam: true,
+            maxHints: 0,
+            questions: [
+              { id: 'm_post_q1', code: 'Q1', level: 'Pending', prompt: 'Mathematics Post-Test — Question 1 will be added once received from teammates.', hints: [] },
+              { id: 'm_post_q2', code: 'Q2', level: 'Pending', prompt: 'Mathematics Post-Test — Question 2 will be added once received from teammates.', hints: [] },
+              { id: 'm_post_q3', code: 'Q3', level: 'Pending', prompt: 'Mathematics Post-Test — Question 3 will be added once received from teammates.', hints: [] },
+              { id: 'm_post_q4', code: 'Q4', level: 'Pending', prompt: 'Mathematics Post-Test — Question 4 will be added once received from teammates.', hints: [] }
+            ]
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'scaffostem_clean_v1';
+    const app = {
+      view: 'home',
+      branch: 'chemistry',
+      moduleId: 's1',
+      qIndex: 0,
+      drafts: {},
+      hintsShown: {},
+      timerSeconds: 45 * 60,
+      timerInterval: null
+    };
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          app.drafts = parsed.drafts || {};
+          app.hintsShown = parsed.hintsShown || {};
+        }
+      } catch (e) {
+        // Fallback to memory if storage is blocked
+      }
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          drafts: app.drafts,
+          hintsShown: app.hintsShown
+        }));
+        document.getElementById('saveIndicator').textContent = 'Saved';
+      } catch (e) {
+        document.getElementById('saveIndicator').textContent = 'Memory Only';
+      }
+    }
+
+    function setView(name) {
+      app.view = name;
+      document.getElementById('homeView').classList.toggle('hidden', name !== 'home');
+      document.getElementById('branchView').classList.toggle('hidden', name !== 'branch');
+      document.getElementById('workspaceView').classList.toggle('hidden', name !== 'workspace');
+    }
+
+    function goHome() {
+      stopTimer();
+      setView('home');
+    }
+
+    function openBranch(branchKey) {
+      stopTimer();
+      app.branch = branchKey;
+      const branch = DATA[branchKey];
+      const isChem = branchKey === 'chemistry';
+
+      document.getElementById('branchTag').className = `text-xs font-bold uppercase tracking-wider ${isChem ? 'text-teal-700' : 'text-indigo-700'}`;
+      document.getElementById('branchTag').textContent = branch.tag;
+      document.getElementById('branchTitle').textContent = `${branch.name} Modules`;
+
+      const grid = document.getElementById('branchModulesGrid');
+      grid.innerHTML = branch.modules.map(mod => {
+        const btnColor = mod.isExam
+          ? 'bg-slate-900 hover:bg-slate-800'
+          : isChem
+            ? 'bg-teal-700 hover:bg-teal-800'
+            : 'bg-indigo-700 hover:bg-indigo-800';
+        const borderColor = mod.isExam ? 'border-slate-300' : isChem ? 'border-teal-200' : 'border-indigo-200';
+
+        return `
+          <article class="bg-white rounded-2xl border ${borderColor} shadow-sm p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">${mod.title}</h3>
+              <p class="text-sm text-slate-600 mt-1">${mod.subtitle}</p>
+            </div>
+            <button
+              type="button"
+              onclick="openModule('${branchKey}', '${mod.id}', 0)"
+              class="mt-5 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white ${btnColor} transition cursor-pointer"
+            >
+              ${mod.buttonLabel}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      setView('branch');
+    }
+
+    function openModule(branchKey, moduleId, qIndex = 0) {
+      app.branch = branchKey;
+      app.moduleId = moduleId;
+      app.qIndex = qIndex;
+
+      const branch = DATA[branchKey];
+      const mod = branch.modules.find(m => m.id === moduleId);
+      const q = mod.questions[qIndex];
+
+      document.getElementById('backBranchLabel').textContent = branch.name;
+      document.getElementById('wsModuleLabel').textContent = `${branch.name} — ${mod.title}`;
+      document.getElementById('wsCounter').textContent = `Question ${qIndex + 1} of ${mod.questions.length}`;
+
+      const timerBadge = document.getElementById('examTimerBadge');
+      if (mod.isExam) {
+        timerBadge.classList.remove('hidden');
+        startTimer();
+      } else {
+        timerBadge.classList.add('hidden');
+        stopTimer();
+      }
+
+      document.getElementById('qBadge').textContent = q.code;
+      document.getElementById('qLevelBadge').textContent = q.level;
+      document.getElementById('qPrompt').textContent = q.prompt;
+
+      const draft = app.drafts[q.id] || { kc: '', rs: '' };
+      document.getElementById('keyConceptsBox').value = draft.kc || '';
+      document.getElementById('reasoningStepsBox').value = draft.rs || '';
+      document.getElementById('draftSavedNote').textContent = 'Draft synced';
+
+      renderHints(mod, q);
+      updateNavButtons(mod);
+      setView('workspace');
+    }
+
+    function renderHints(mod, q) {
+      const section = document.getElementById('hintsSection');
+      const statusText = document.getElementById('hintsStatusText');
+      const btn = document.getElementById('revealHintBtn');
+      const list = document.getElementById('revealedHintsList');
+
+      if (mod.isExam || mod.maxHints === 0 || q.hints.length === 0) {
+        section.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      section.classList.remove('hidden');
+      const allowed = Math.min(mod.maxHints, q.hints.length);
+      const shown = Math.min(app.hintsShown[q.id] || 0, allowed);
+
+      list.innerHTML = q.hints.slice(0, shown).map((hint, idx) => `
+        <div class="rounded-lg bg-white border border-teal-200 px-3.5 py-2.5 text-sm text-slate-800">
+          <span class="font-bold text-teal-800">Hint ${idx + 1}:</span> ${hint.replace(/^Hint \d+:\s*/i, '')}
+        </div>
+      `).join('');
+
+      if (shown >= allowed) {
+        statusText.textContent = `All ${allowed} hint${allowed > 1 ? 's' : ''} revealed`;
+        btn.disabled = true;
+        btn.textContent = 'No More Hints';
+      } else {
+        statusText.textContent = `Hints available: ${shown} / ${allowed}`;
+        btn.disabled = false;
+        btn.textContent = `Reveal Hint ${shown + 1}`;
+      }
+    }
+
+    function revealNextHint() {
+      const branch = DATA[app.branch];
+      const mod = branch.modules.find(m => m.id === app.moduleId);
+      const q = mod.questions[app.qIndex];
+      const allowed = Math.min(mod.maxHints, q.hints.length);
+      const current = app.hintsShown[q.id] || 0;
+
+      if (current < allowed) {
+        app.hintsShown[q.id] = current + 1;
+        saveStorage();
+        renderHints(mod, q);
+      }
+    }
+
+    function saveCurrentDraft() {
+      const branch = DATA[app.branch];
+      const mod = branch.modules.find(m => m.id === app.moduleId);
+      const q = mod.questions[app.qIndex];
+
+      app.drafts[q.id] = {
+        kc: document.getElementById('keyConceptsBox').value,
+        rs: document.getElementById('reasoningStepsBox').value
+      };
+      saveStorage();
+      document.getElementById('draftSavedNote').textContent = 'Saved locally';
+    }
+
+    function updateNavButtons(mod) {
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      prevBtn.disabled = app.qIndex === 0;
+      nextBtn.textContent = app.qIndex === mod.questions.length - 1 ? 'Finish' : 'Next';
+    }
+
+    function navigateQuestion(delta) {
+      const branch = DATA[app.branch];
+      const mod = branch.modules.find(m => m.id === app.moduleId);
+      const nextIndex = app.qIndex + delta;
+
+      if (nextIndex < 0) return;
+      if (nextIndex >= mod.questions.length) {
+        openBranch(app.branch);
+        return;
+      }
+      openModule(app.branch, app.moduleId, nextIndex);
+    }
+
+    function startTimer() {
+      stopTimer();
+      renderTimer();
+      app.timerInterval = setInterval(() => {
+        if (app.timerSeconds > 0) {
+          app.timerSeconds -= 1;
+          renderTimer();
+        } else {
+          stopTimer();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (app.timerInterval) {
+        clearInterval(app.timerInterval);
+        app.timerInterval = null;
+      }
+    }
+
+    function renderTimer() {
+      const mins = String(Math.floor(app.timerSeconds / 60)).padStart(2, '0');
+      const secs = String(app.timerSeconds % 60).padStart(2, '0');
+      document.getElementById('examTimerBadge').textContent = `${mins}:${secs}`;
+    }
+
+    loadStorage();
+    setView('home');
+  </script>
+</body>
+</html>
